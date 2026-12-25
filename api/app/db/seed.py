@@ -16,7 +16,7 @@ USERS_TO_SEED = [
     {
         "name": "Athu",
         "username": "athu",
-        "password": "HAI-200",
+        "password": os.environ["SEED_USER_PASSWORD"],
         "role": "user",
         "active": True,
         "created_at": CREATED_AT,
@@ -60,7 +60,7 @@ async def seed_users() -> None:
             if existing_user:
                 print(
                     f"⚠️ User already exists: "
-                    f"{user['username']} ({user['password']})"
+                    f"{user['username']}"
                 )
                 continue
 
